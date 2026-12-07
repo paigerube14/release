@@ -60,6 +60,38 @@ tests:
     - chain: acm-install
     - chain: redhat-chaos-krkn-operator
     workflow: acm-ipi-aws
+- as: krkn-operator-scale-acm
+  cron: 0 8 * * 0
+  reporter_config:
+    channel: '#chaos-ci-results'
+    job_states_to_report:
+    - success
+    - failure
+    - error
+    report_template: '{{if eq .Status.State "success"}} :white_check_mark: Job *{{.Spec.Job}}*
+      ended with *{{.Status.State}}*. <{{.Status.URL}}|View logs> :white_check_mark:
+      {{else}} :warning:  Job *{{.Spec.Job}}* ended with *{{.Status.State}}*. <{{.Status.URL}}|View
+      logs> :warning: {{end}}'
+  steps:
+    cluster_profile: aws-chaos
+    env:
+      BASE_DOMAIN: aws.rhperfscale.org
+      COMPUTE_NODE_TYPE: m6i.xlarge
+      FIREWATCH_DEFAULT_JIRA_PROJECT: ""
+      KRKN_CRD_SCALE_ITERATIONS: "100"
+      KRKN_OPERATOR_MONITORING_ENABLED: "true"
+      OPERATORS: |
+        [
+          {"name": "advanced-cluster-management", "source": "redhat-operators", "channel": "!default", "install_namespace": "ocm", "target_namespaces": "ocm", "operator_group": "acm-operator-group"}
+        ]
+      SPOT_INSTANCES: "true"
+      USER_TAGS: |
+        TicketId 419
+    test:
+    - chain: acm-install
+    - chain: redhat-chaos-krkn-operator
+    - ref: redhat-chaos-krkn-operator-scale
+    workflow: acm-ipi-aws
 zz_generated_metadata:
   branch: main
   org: redhat-chaos

@@ -1,0 +1,45 @@
+ref:
+  as: redhat-chaos-krkn-operator-scale
+  from_image:
+    namespace: ocp
+    name: builder
+    tag: rhel-9-golang-1.25-openshift-4.22
+  commands: redhat-chaos-krkn-operator-scale-commands.sh
+  env:
+    - name: TARGET_NAMESPACE
+      default: "krkn-operator-system"
+    - name: KUBE_BURNER_OCP_REPOSITORY
+      default: "https://github.com/kube-burner/kube-burner-ocp.git"
+      documentation: Repository containing the kube-burner-ocp workload.
+    - name: KUBE_BURNER_OCP_REF
+      default: "pull/576/head"
+      documentation: Git ref containing the Krkn CRD scale workload.
+    - name: KRKN_CRD_SCALE_ITERATIONS
+      default: "100"
+      documentation: Number of Krkn CRD bundles created by the scale run.
+    - name: KRKN_CRD_SCALE_CATEGORY_REPLICAS
+      default: "5"
+    - name: KRKN_CRD_SCALE_USER_REPLICAS
+      default: "6"
+    - name: KRKN_CRD_SCALE_USER_GROUP_REPLICAS
+      default: "8"
+    - name: KRKN_CRD_SCALE_PROVIDER_CONFIG_REPLICAS
+      default: "3"
+    - name: KRKN_CRD_SCALE_CHURN_CYCLES
+      default: "0"
+    - name: KRKN_CRD_SCALE_CHURN_DURATION
+      default: "0"
+    - name: KRKN_CRD_SCALE_CHURN_DELAY
+      default: "2m"
+    - name: KRKN_CRD_SCALE_CHURN_PERCENT
+      default: "10"
+    - name: KRKN_CRD_SCALE_CHURN_MODE
+      default: "objects"
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+  timeout: 3h0m0s
+  grace_period: 10m0s
+  documentation: >-
+    Builds kube-burner-ocp from the configured ref and runs the Krkn operator CRD scale workload against the ACM hub. The default run creates 100 bundles, or 2,800 Krkn objects, with local metrics collection and object churn disabled.

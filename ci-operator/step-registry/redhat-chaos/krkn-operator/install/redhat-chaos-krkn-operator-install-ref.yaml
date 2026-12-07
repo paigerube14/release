@@ -17,6 +17,8 @@ ref:
       default: "krkn-operator-system"
     - name: KRKN_OPERATOR_VERSION
       default: '1.0.0'
+    - name: KRKN_OPERATOR_MONITORING_ENABLED
+      default: "false"
   resources:
     requests:
       cpu: 100m

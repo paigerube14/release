@@ -5,12 +5,17 @@ set -o nounset
 set -o pipefail
 set -x
 
+MONITORING_ARGS=()
+if [[ "${KRKN_OPERATOR_MONITORING_ENABLED:-false}" == "true" ]]; then
+  MONITORING_ARGS+=(--set monitoring.enabled=true)
+fi
 
 helm install krkn-operator oci://quay.io/krkn-chaos/charts/krkn-operator \
   --version $KRKN_OPERATOR_VERSION \
   --namespace $TARGET_NAMESPACE \
   --create-namespace \
-  --set acm.enabled=true
+  --set acm.enabled=true \
+  "${MONITORING_ARGS[@]}"
 
 echo "✓ krkn-operator installed"
 
